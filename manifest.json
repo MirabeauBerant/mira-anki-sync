@@ -1,10 +1,10 @@
 {
-  "id": "simple-anki-sync",
-  "name": "Simple Anki Sync",
-  "version": "1.2.0",
+  "id": "mira-anki-sync",
+  "name": "Mira Anki Sync",
+  "version": "2.0.0",
   "minAppVersion": "0.15.0",
-  "description": "The simplest way of syncing simple Flashchards with Anki.",
-  "author": "Lukas Mayr",
-  "authorUrl": "lukas-mayr.com",
+  "description": "Personalized fork of Simple Anki Sync - The simplest way of syncing flashcards with Anki.",
+  "author": "MirabeauBerant",
+  "authorUrl": "https://github.com/MirabeauBerant",
   "isDesktopOnly": true
 }
