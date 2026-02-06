@@ -1,7 +1,7 @@
 import { Notice, TFile, App } from 'obsidian';
 
 const ANKI_CONNECT_URL = 'http://127.0.0.1:8765';
-const MANAGED_NOTE_TAG = 'obsidian_simple_anki_sync_created';
+const MANAGED_NOTE_TAG = 'mirabeauZwiebach';
 
 async function sendRequest(action: string, params: any = {}): Promise<any> {
   return new Promise((resolve, reject) => {
@@ -84,19 +84,19 @@ export class AnkiService {
     }
   }
 
-  async updateNote(noteId: number, fields: Record<string, string>): Promise<void> {
+  async updateNote(noteId: number, fields: Record<string, string>, tags: string[] = []): Promise<void> {
     try {
       await sendRequest('updateNoteFields', {
         note: { id: noteId, fields },
       });
-      // Ensure our tag persists
-      const infos = await this.fetchNotesInfo([noteId]);
-      if (infos[0] && !infos[0].tags.includes(MANAGED_NOTE_TAG)) {
-        await sendRequest('updateNoteTags', {
+      
+      // Actualizar tags: se reemplazan los actuales por la nueva lista + el tag de control
+      const allTags = [...tags, MANAGED_NOTE_TAG];
+      await sendRequest('updateNoteTags', {
           note: noteId,
-          tags: [...infos[0].tags, MANAGED_NOTE_TAG],
-        });
-      }
+          tags: allTags,
+      });
+
     } catch (err) {
       new Notice(`Failed to update note ${noteId}: ${err}`);
       console.error(err);
@@ -164,7 +164,7 @@ export class AnkiService {
     try {
       const result = await sendRequest('storeMediaFile', {
         filename,
-        data, // the base64 payload
+        data, 
       });
       return typeof result === 'string' ? result : filename;
     } catch (err) {
